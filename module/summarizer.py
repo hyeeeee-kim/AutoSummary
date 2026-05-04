@@ -27,7 +27,7 @@ class SummaryGenerator:
 Paper Title: {paper_title}
 
 Paper Content:
-{paper_text[:8000]}
+{paper_text}
 
 Instructions: Summarize the paper's overview in no more than 10 sentences. Include:
 - Problem statement and research gap that motivates the work
@@ -48,7 +48,7 @@ Requirements:
 Paper Title: {paper_title}
 
 Paper Content:
-{paper_text[:8000]}
+{paper_text}
 
 Instructions: Summarize the proposed methodology in no more than 50 sentences. Include:
 - Mathematical formulation and theoretical framework
@@ -74,7 +74,7 @@ Requirements:
 Paper Title: {paper_title}
 
 Paper Content:
-{paper_text[:8000]}
+{paper_text}
 
 Instructions: Summarize experiments and results in no more than 30 sentences. Include:
 - Experimental setup and protocol design
@@ -145,7 +145,7 @@ Abstract:
 {abstract}
 
 Document Content:
-{context[:5000]}
+{context}
 
 Instructions:
 - Provide a comprehensive summary that covers all key aspects

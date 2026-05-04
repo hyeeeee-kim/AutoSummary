@@ -28,12 +28,11 @@ The system operates as a 4-step modular pipeline where each step is independent 
 
 ### Step 4: Generate Summaries
 - Reads PDF files from a user-specified directory
-- Extracts text from PDF files (up to 50 pages per file for performance)
+- Extracts text from PDF files
 - Generates AI-powered summaries using Ollama LLM for each PDF
-- Creates structured summaries: Overview, Method, Experiments
+- Creates summaries: Overview, Method, Experiments
 - Automatically generates markdown file (`summary_pdf_[timestamp].md`) in `data/output/`
-- Uses filename as paper title
-- Optimized for memory efficiency with streaming output (no in-memory buffering)
+- **Uses filename as paper title**
 
 ---
 
@@ -46,13 +45,13 @@ The system operates as a 4-step modular pipeline where each step is independent 
 
 ### Environment Setup
 
-1. **Create Conda environment:**
+1. **Create Conda environment**
 ```bash
 conda create -n paper_summary python=3.10
 conda activate paper_summary
 ```
 
-2. **Install dependencies:**
+2. **Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
@@ -60,7 +59,7 @@ pip install -r requirements.txt
 ### Configuration Files
 
 #### 1. Create `.env` file
-Copy `.env.example` to `.env` and configure with your settings:
+Copy `.env.example` to `.env` and configure with your settings
 
 ```bash
 cp .env.example .env
@@ -68,7 +67,6 @@ cp .env.example .env
 
 Then edit `.env` with your actual values (see Environment Configuration section below).
 - `.env.example` is included in the repository as a template
-- `.env` is git-ignored and should never be committed
 
 #### 2. Configure `conferences.yaml`
 Edit `config/conferences.yaml` to select which conferences to scrape (see Conference Configuration section below).
@@ -165,7 +163,6 @@ EMBEDDING_MODEL=UAE-Large-V1
 
 - Model for generating paper embeddings
 - Default: `UAE-Large-V1` (WhereIsAI/UAE-Large-V1)
-- Alternative: `bge-large-zh-v1.5` (better for Chinese text)
 - Maps internally to HuggingFace model identifiers
 
 #### ChromaDB Telemetry
@@ -179,9 +176,8 @@ CHROMA_TELEMETRY_DISABLED=True
 
 ### Example .env File
 
-```
+```python
 # Copy this file to .env and fill in your actual values
-# IMPORTANT: Never commit .env to version control!
 
 HF_TOKEN=your_huggingface_token_here
 
@@ -190,7 +186,7 @@ LLM_MODEL=mistral
 
 EMBEDDING_MODEL=UAE-Large-V1
 
-CHROMA_TELEMETRY_DISABLED=True
+CHROMA_TELEMETRY_DISABLED=True # Default
 ```
 
 ---
@@ -231,12 +227,12 @@ neurips:
 
 ### Adding New Conferences
 
-1. Find the DBLP page for the conference:
+1. Find the DBLP page for the conference
    - Go to https://dblp.org/
    - Search for the conference name
    - Get the URL for the specific year
 
-2. Add to `config/conferences.yaml`:
+2. Add to `config/conferences.yaml`
 
 ```yaml
 your_new_conference:
@@ -300,20 +296,20 @@ ollama pull neural-chat  # Conversational, smaller
 
 ### Changing the LLM Model
 
-To use a different model, update `.env`:
+To use a different model, update `.env`
 
 ```
 LLM_MODEL=mistral
 ```
 
-Then ensure the model is available in Ollama:
+Then ensure the model is available in Ollama
 ```bash
 ollama pull mistral
 ```
 
 ### Verifying LLM is Working
 
-Test the API connection:
+Test the API connection
 ```bash
 curl -X POST http://localhost:11434/api/generate \
   -H "Content-Type: application/json" \
@@ -330,10 +326,7 @@ Prompts are defined in `module/summarizer.py` in the `SummaryGenerator` class.
 
 ### Current Summary Format
 
-The default summarization generates 3 parts:
-1. **Overview**: What the paper is about
-2. **Method**: How they approached the problem
-3. **Experiments**: What experiments were conducted
+The default summarization generates 3 parts: **Overview, Method, Experiments**
 
 ### Modifying Prompts
 
@@ -359,40 +352,6 @@ Keep each section to 2-3 sentences maximum.
 """
     # ... rest of code
 ```
-
-#### Adding Custom Prompts
-
-To create different summary styles, add new methods:
-
-```python
-def generate_concise(self, title: str, abstract: str) -> str:
-    """Generate very short summary (1-2 sentences)"""
-    prompt = f"""
-Provide a one-sentence summary of this paper:
-Title: {title}
-Abstract: {abstract}
-Summary:
-"""
-    return self._call_llm(prompt)
-
-def generate_detailed(self, title: str, abstract: str) -> str:
-    """Generate detailed summary with key findings"""
-    prompt = f"""
-Provide a detailed summary including key findings and contributions:
-Title: {title}
-Abstract: {abstract}
-Summary:
-"""
-    return self._call_llm(prompt)
-```
-
-### Best Practices for Prompts
-
-1. **Be specific**: Include examples of desired output format
-2. **Keep it concise**: Shorter prompts work better with smaller models
-3. **Test different models**: Some models follow instructions better than others
-4. **Use context**: Include abstract to improve accuracy
-5. **Iterate**: Test multiple versions and keep the best one
 
 ### Tuning LLM Parameters
 
@@ -420,9 +379,9 @@ response = requests.post(
 paper_summary/
 ├── main.py                 # Entry point
 ├── requirements.txt        # Python dependencies
-├── .env                    # Environment variables (git-ignored)
-├── .gitignore             # Git ignore rules
-├── README.md              # This file
+├── .env                    # Environment variables
+├── .gitignore             
+├── README.md              
 │
 ├── config/
 │   ├── __init__.py
