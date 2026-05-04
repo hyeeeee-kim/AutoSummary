@@ -306,16 +306,6 @@ Then ensure the model is available in Ollama
 ```bash
 ollama pull mistral
 ```
-
-### Verifying LLM is Working
-
-Test the API connection
-```bash
-curl -X POST http://localhost:11434/api/generate \
-  -H "Content-Type: application/json" \
-  -d '{"model":"mistral","prompt":"Hello"}'
-```
-
 ---
 
 ## LLM Prompt Customization
