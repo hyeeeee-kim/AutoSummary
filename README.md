@@ -2,6 +2,8 @@
 
 A modular Python pipeline for scraping academic papers from DBLP, building a searchable vector database, and generating AI-powered summaries using Ollama LLM.
 
+Korean : https://github.com/hyeeeee-kim/AutoSummary-Kor
+
 ---
 
 ## Pipeline Overview
