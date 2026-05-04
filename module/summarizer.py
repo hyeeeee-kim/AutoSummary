@@ -21,79 +21,65 @@ class SummaryGenerator:
     def summarize_paper(self, paper_text: str, paper_title: str = "Paper") -> dict:
         """Structured paper summary: Overview, Method, Experiments (all in English)"""
         
-        # Section 1: Overview (10 sentences max - technical focus)
-        overview_prompt = f"""Analyze the following academic paper and provide a technical summary.
+        overview_prompt = f"""Read this paper and summarize its main contribution in 8-10 sentences.
 
-Paper Title: {paper_title}
+Title: {paper_title}
+Content: {paper_text}
 
-Paper Content:
-{paper_text}
+Write about:
+- What problem or challenge does this paper address?
+- What is the core technical approach or solution?
+- What are the main results or findings?
+- What makes this work novel or different?
 
-Instructions: Summarize the paper's overview in no more than 10 sentences. Include:
-- Problem statement and research gap that motivates the work
-- Core technical contribution and novelty
-- Key innovations that distinguish this work from prior art
-- Theoretical or practical significance of the contribution
-- Method category (e.g., supervised learning, reinforcement learning, generative model, graph neural network)
-
-Requirements:
-- Provide only the technical summary without additional explanation or preamble
-- Be precise and use domain-specific terminology
-- Avoid marketing language; focus on scientific accuracy
-- Output must be in English only"""
+Rules:
+- Report only what the paper actually says
+- Use technical terms from the paper
+- If information is not in paper, mark [NOT FOUND]
+- English only"""
         
-        # Section 2: Method (50 sentences max - highly technical)
-        method_prompt = f"""Analyze the following academic paper and provide a detailed technical summary of the methodology.
+        method_prompt = f"""Describe the technical methodology in 40-50 sentences. Search through the entire paper for methodology-related content.
 
-Paper Title: {paper_title}
+Title: {paper_title}
+Content: {paper_text}
 
-Paper Content:
-{paper_text}
+Describe what you find about:
+- How the proposed method/algorithm works
+- Mathematical formulation, if any
+- Key components and their relationships
+- Optimization or training approach
+- Important parameters or settings
+- Computational complexity, if mentioned
+- Any theoretical analysis
 
-Instructions: Summarize the proposed methodology in no more than 50 sentences. Include:
-- Mathematical formulation and theoretical framework
-- Detailed algorithm description or pseudocode
-- Architectural design (encoder-decoder, attention mechanisms, convolutional layers, etc.)
-- Key technical components and their mathematical specifications
-- Loss functions used and optimization strategies employed
-- Hyperparameters and implementation details
-- Computational complexity analysis (time and space complexity)
-- Novel techniques or innovations that distinguish this work from prior art
-- Any theoretical guarantees or convergence proofs
-
-Requirements:
-- Be mathematically rigorous where applicable
-- Use specific technical terms from the paper
-- Include notation and formulas where relevant
-- Do not exceed 50 sentences
-- Output must be in English only"""
+Rules:
+- Describe methodology-related content wherever it appears
+- Extract exact numbers - no rounding
+- If something is not described, mark [NOT DESCRIBED]
+- Do not force sections that don't exist
+- English only"""
         
-        # Section 3: Experiments & Results (30 sentences max - technical details)
-        experiment_prompt = f"""Analyze the following academic paper and provide a technical summary of the experimental evaluation.
+        experiment_prompt = f"""Report evaluation and results from the entire paper in 40-50 sentences. Search for all experimental or validation content.
 
-Paper Title: {paper_title}
+Title: {paper_title}
+Content: {paper_text}
 
-Paper Content:
-{paper_text}
+Report everything about:
+- How the method was tested or evaluated
+- Datasets or data used, with exact sizes
+- Baseline methods compared against
+- Metrics used to measure performance
+- Numerical results and improvements
+- Statistical significance if provided
+- Ablation studies or component analysis
+- Limitations or failure cases mentioned
 
-Instructions: Summarize experiments and results in no more than 30 sentences. Include:
-- Experimental setup and protocol design
-- Datasets used with specific details (size, number of samples, splits, characteristics)
-- Baseline methods and comparison models with exact names and parameter settings
-- Evaluation metrics used (e.g., accuracy, precision, recall, F1-score, BLEU, ROUGE, AUC, etc.)
-- Quantitative results with absolute values and performance improvements (percentage gains)
-- Statistical significance testing and confidence intervals if reported
-- Ablation study findings showing contribution of each component
-- Computational costs and training time comparisons with baselines
-- Analysis of failure cases, limitations, and edge cases
-- Qualitative analysis or visualization of results
-
-Requirements:
-- Provide specific numbers, percentages, and metric values
-- Include model names and exact parameter configurations
-- Report statistical significance where applicable
-- Do not exceed 30 sentences
-- Output must be in English only"""
+Rules:
+- Extract all exact numbers as written - preserve decimals
+- If a value is not reported, mark [NOT REPORTED]
+- Include qualifiers like "approximately" if in paper
+- Focus on what IS evaluated, not what's missing
+- English only"""
         
         try:
             # Generate Overview
